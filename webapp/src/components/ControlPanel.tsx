@@ -82,7 +82,7 @@ export function ControlPanel({ config, onChange, onExport, exporting }: Props) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b px-4 py-3">
+      <div className="border-b px-4 py-3 pr-12 md:pr-4">
         <h1 className="text-base font-semibold">Cycle Tracker</h1>
         <p className="text-xs text-muted-foreground">Customize and export</p>
       </div>
