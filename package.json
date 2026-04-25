@@ -1,0 +1,12 @@
+{
+  "name": "abla-calenda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

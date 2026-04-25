@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Local Netlify folder
+.netlify/
+
+# Playwright/test artifacts
+.playwright-mcp/
+
+# Generated PDFs (run scripts/webapp to regenerate)
+*.pdf
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# TS build info
+*.tsbuildinfo

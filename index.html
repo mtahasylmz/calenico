@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cycle Tracker · Apr 27 – Aug 23, 2026</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --border: rgba(0, 0, 0, 0.08);
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .calendar { width: 1100px; }
+  .header, .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .header > div {
+    padding: 14px 0 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+  }
+  .day {
+    height: 172.5px; /* 150 × 1.15 */
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0 0;
+  }
+  .day:nth-child(7n) { border-right: none; }
+  .num {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .num .month {
+    opacity: 0.7;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="calendar">
+  <div class="header">
+    <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+  // Soft turquoise family — one tone per month, all light/pastel.
+  // Month index is 0-based (3 = April, 7 = August).
+  const monthColors = {
+    3: "hsl(160, 45%, 89%)", // Apr — pale mint-aqua
+    4: "hsl(175, 50%, 87%)", // May — soft turquoise
+    5: "hsl(186, 55%, 85%)", // Jun — turquoise
+    6: "hsl(196, 50%, 86%)", // Jul — turquoise leaning sky
+    7: "hsl(180, 60%, 83%)", // Aug — slightly deeper teal, still soft
+  };
+
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const start = new Date(2026, 3, 27); // Apr 27 2026 (month is 0-indexed)
+  const end   = new Date(2026, 7, 23); // Aug 23 2026
+  const grid  = document.getElementById("grid");
+
+  let prevMonth = -1;
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const cell = document.createElement("div");
+    cell.className = "day";
+    cell.style.background = monthColors[d.getMonth()];
+
+    const num = document.createElement("span");
+    num.className = "num";
+
+    const isFirst = d.getTime() === start.getTime();
+    const monthChanged = d.getMonth() !== prevMonth;
+    if (isFirst || monthChanged) {
+      const m = document.createElement("span");
+      m.className = "month";
+      m.textContent = months[d.getMonth()];
+      num.appendChild(m);
+      num.appendChild(document.createTextNode(d.getDate()));
+    } else {
+      num.textContent = d.getDate();
+    }
+    prevMonth = d.getMonth();
+    cell.appendChild(num);
+    grid.appendChild(cell);
+  }
+</script>
+</body>
+</html>
